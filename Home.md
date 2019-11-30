@@ -9,3 +9,8 @@ Please check the documentation we have to make sure you understand how to work w
 
 ### Advanced:
 * [[HOWTO: Use BlendNet without addon]]
+
+## Examples
+Projects to check what blendnet actually can do:
+
+* [blendnet-test-project v0.2](files/blendnet-test-project-v0.2.zip)
