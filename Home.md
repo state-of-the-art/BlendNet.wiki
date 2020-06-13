@@ -14,3 +14,4 @@ Please check the documentation we have to make sure you understand how to work w
 Projects to check what blendnet actually can do:
 
 * [blendnet-test-project v0.2](files/blendnet-test-project-v0.2.zip)
+* [blendnet-test-project v0.2 (>=2.82)](files/blendnet-test-project-2.82-v0.2.zip)
