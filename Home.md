@@ -6,6 +6,7 @@ Please check the documentation we have to make sure you understand how to work w
 
 ### Basic
 * [[HOWTO: First steps]]
+* [[If you stuck with issue]]
 
 ### Advanced:
 * [[HOWTO: Use BlendNet without addon]]
