@@ -11,7 +11,7 @@ CA and server SSL certificates and shares the CA certificate with Addon. Addon t
 Manager using ssl connection and the credentials from configuration (or generated ones).
 
 What could go wrong here besides access to the GCP/Buckets from Addon:
-* Error during start of the Manager - check the serial console of the Manager instance for logs of
+* Error during the start of the Manager - check the serial console of the Manager instance for logs of
 the "startup-script".
 * Instance service account access - BlendNet using default account with access scopes, so Manager
 should already have the required rights to access buckets & GCE.
@@ -20,16 +20,16 @@ on the external IP. So make sure that the rule was created by the Addon properly
 
 ### Advanced users
 
-Check the Blender stdout - run it using console and you will see some debug messages from BlendNet.
-If Blender is started without a console to check stdout - just restart it from console and try to
+Check the Blender stdout - run it using a console and you will see some debug messages from BlendNet.
+If Blender is started without a console to check stdout - just restart it from the console and try to
 reproduce your steps to see additional information about the issue.
 
 Also if you know how python is working - you can add more debug output to the BlendNet addon - just
-edit the sources in it's directory, but please be careful.
+edit the sources in its directory, but please be careful.
 
 ### Getting support
 
-If you got no clues - you always can create an issue using this github repo, so we will try to help
-and adjust the automation to make sure it will be fixed once and for all. But make sure you prepared
-all the required information about the issue - you will need to describe your environment and
-prepare steps to reproduce the issue you see.
+If you got no clues - you always can as in the gitter chat (click on bage in the README.md) or create
+an issue using this github repo, so we will try to help and adjust the automation to make sure it will
+be fixed once and for all. But make sure you prepared all the required information about the issue -
+you will need to describe your environment and prepare steps to reproduce the issue you see.
