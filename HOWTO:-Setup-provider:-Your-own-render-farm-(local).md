@@ -1,0 +1,247 @@
+This document describes the steps to control your resources and build your own render farm.
+
+## Overview
+
+Basically local provider is just a stripped cloud provider - it will do almost nothing to
+setup the environment and will just use address and login/password to connect to manually
+started up Manager and use the manually started up Agents. So it's your responsibility to
+run all the Agents to use the available resources and the Manager to make it work as expected.
+
+## Setup process
+
+### 1. Prepare a list of available resources
+
+Almost anything can be used, if it can run headless blender and connect to the same network.
+
+For example purposes we will use docker on the host system. It makes not much sense, but will
+allow to separate the resources and show the basic mechanics.
+
+### 2. Prepare the TLS certificates
+
+With the cloud providers - BlendNet [creates a self-signed CA using Manager and openssl](/state-of-the-art/BlendNet/blob/master/BlendNet/SimpleREST.py#L115),
+but to simplify the example we will generate key and self-signed certificate to use for all
+services. But you can create a proper setup with your own self-signed CA or even use
+third-party trusted CA to generate worldwide-trusted certificates.
+
+To generate a simple key and certificate (not prod-ready) use the next openssl command:
+```
+host$ openssl req -x509 -nodes -newkey rsa:4096 -keyout server.key -out server.crt -days 365
+Can't load /home/user/.rnd into RNG
+140191281951168:error:2406F079:random number generator:RAND_load_file:Cannot open file:../crypto/rand/randfile.c:88:Filename=/home/user/.rnd
+Generating a RSA private key
+.......................................................................++++
+.....................................................................................................++++
+writing new private key to 'server.key'
+-----
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [AU]:
+State or Province Name (full name) [Some-State]:
+Locality Name (eg, city) []:
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:
+Organizational Unit Name (eg, section) []:
+Common Name (e.g. server FQDN or YOUR name) []:
+Email Address []:
+```
+
+All the fields openssl asking to fill you can just skip by pressing `Enter`. And now you
+will get 2 files:
+```
+host$ ls -lh
+total 8.0K
+-rw-r--r-- 1 user user 1.9K Aug 30 18:12 server.crt
+-rw------- 1 user user 3.2K Aug 30 18:11 server.key
+```
+
+These two files will be used for each Agent and Manager. For the Addon you will need just
+`server.crt` file.
+
+### 3. Run the Agent on each available resource
+
+Ok, now when the key and certificate are prepared - you need to copy them to the host
+work directory. Also you will need to download the desired version of blender and the whole
+BlendNet addon.
+
+1. To simulate that we will run docker with Ubuntu 20.04 and mounting the dirs with BlendNet,
+blender and the certificate:
+   ```
+   host$ docker run --rm --volume="$HOME/Work/state-of-the-art/BlendNet:/srv/blendnet:ro" \
+           --volume="$HOME/local/blender-2.83.5-linux64:/srv/blender:ro" \
+           --volume="$PWD:/tmp/cert:ro" \
+           -m 4G --cpus 4 -it ubuntu:20.04
+   ```
+2. Now you need to prepare the working directory:
+   ```
+   docker$ cp -a /tmp/cert /workspace ; cd /workspace
+   ```
+3. Next step - is to ensure all the required libs are installed, so let's install them:
+   ```
+   docker$ apt update; apt install --no-install-recommends -y libxrender1 libxi6 libgl1
+   ```
+4. Everything looks ready to start the Agent, so let's do that:
+   ```
+   docker$ /srv/blender/blender -b -noaudio -P /srv/blendnet/agent.py
+   ```
+   Output:
+   ```
+   Blender 2.83.5 (hash c2b144df395f built 2020-08-19 06:05:02)
+   found bundled python: /srv/blender/2.83/python
+   INFO: Found provider "gcp"
+   WARN: Unable to load "gcp" provider due to init error: [Errno 2] No such file or directory: 'gcloud': 'gcloud'
+   INFO: Found provider "local"
+   INFO: Found provider "aws"
+   WARN: Metadata is not available
+   INFO: Importing manager/agent from "local" provider
+   DEBUG: Disabled stdout/stderr buffering
+   DEBUG: Creating Agent instance
+   INFO: using the cache directory "./BlendNet_cache"
+   DEBUG: Starting tasks watcher
+   Adding GET path "info"
+   Adding GET path "log"
+   Adding PUT path "task/*/file/**"
+   Adding GET path "status"
+   Adding GET path "task/*"
+   Adding GET path "task/*/details"
+   Adding GET path "task/*/file/**"
+   Adding GET path "task/*/file"
+   Adding GET path "task/*/messages"
+   Adding DELETE path "task/*"
+   Adding GET path "task/*/status/result/*"
+   Adding GET path "task/*/run"
+   Adding PUT path "task/*/config"
+   Adding GET path "task/*/status"
+   Adding GET path "task/*/stop"
+   Adding GET path "task"
+   Serving at ('', 9443)
+   ```
+5. Let's check the Agent availability. You will need to find the IP address of the Agent,
+with docker it's quite simple:
+   ```
+   host$ docker ps
+   CONTAINER ID  IMAGE         COMMAND      CREATED         STATUS         PORTS  NAMES
+   5bd71d3dc320  ubuntu:20.04  "/bin/bash"  15 minutes ago  Up 15 minutes         brave_goodall
+   ```
+   Get the IP address:
+   ```
+   host$ docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' 5bd71d3dc320
+   172.17.0.2
+   ```
+   Run curl to check the output
+   ```
+   host$ curl --user 'None:None' --insecure https://172.17.0.2:9443/api/v1/info
+   {"success": true, "data": {"engine": "Agent", "platform": {"python_info": "3.7.4 (default, Oct  8 2019, 15:23:02) \n[GCC 6.3.1 20170216 (Red Hat 6.3.1-3)]", "system": "Linux", "arch": "x86_64", "name": "5bd71d3dc320", "details": "Linux-5.4.0-050400-generic-x86_64-with-debian-bullseye-sid", "cpu": 48}, "blender": {"version": [2, 83, 5], "version_string": "2.83.5", "build_date": "2020-08-19", "render_threads": 48}}}
+   ```
+
+So now the Agent is started, unfortunately it can't determine the right amount of CPUs,
+bit at least it shows the information - means the Agent is working properly.
+
+#### Advanced:
+
+You can add the `agent.json` file with your own configs, like this one:
+```
+{
+  "listen_host": "",
+  "listen_port": 9443,
+  "auth_user": "<AGENT USER>",
+  "auth_password": "<AGENT PASSWORD>"
+}
+```
+
+Specific Agent configs are described [here](/state-of-the-art/BlendNet/blob/master/BlendNet/Agent.py#L15).
+
+### 4. Run the Manager
+
+The Manager is needed to provide one endpoint to the multiple Agents and merge the
+results, so you will get the complete render. There is no way to run without Manager -
+let's start one:
+
+1. Same as in Agent
+2. Same as in Agent
+3. Same as in Agent
+4. Let's run the Manager:
+   ```
+   docker$ /srv/blender/blender -b -noaudio -P /srv/blendnet/manager.py
+   ```
+   Output:
+   ```
+   Blender 2.83.5 (hash c2b144df395f built 2020-08-19 06:05:02)
+   found bundled python: /srv/blender/2.83/python
+   INFO: Found provider "gcp"
+   WARN: Unable to load "gcp" provider due to init error: [Errno 2] No such file or directory: 'gcloud': 'gcloud'
+   INFO: Found provider "local"
+   INFO: Found provider "aws"
+   WARN: Metadata is not available
+   INFO: Importing manager/agent from "local" provider
+   DEBUG: Disabled stdout/stderr buffering
+   DEBUG: Creating Manager instance
+   INFO: using the cache directory "./BlendNet_cache"
+   DEBUG: Starting tasks watcher
+   Adding GET path "agent/*/log"
+   Adding GET path "info"
+   Adding GET path "log"
+   Adding PUT path "task/*/file/**"
+   Adding GET path "status"
+   Adding GET path "task/*"
+   Adding GET path "task/*/details"
+   Adding GET path "task/*/file/**"
+   Adding GET path "task/*/file"
+   Adding GET path "task/*/messages"
+   Adding DELETE path "task/*"
+   Adding GET path "task/*/status/result/*"
+   Adding GET path "task/*/run"
+   Adding PUT path "task/*/config"
+   Adding GET path "task/*/status"
+   Adding GET path "task/*/stop"
+   Adding GET path "task"
+   Serving at ('', 8443)
+   ```
+5. Let's check the Manager availability. You will need to find the IP address of the Manager,
+with docker it's quite simple:
+   ```
+   host$ docker ps
+   CONTAINER ID  IMAGE         COMMAND      CREATED         STATUS         PORTS  NAMES
+   353d6cabdce7  ubuntu:20.04  "/bin/bash"  1 minute ago    Up 17 minutes         kind_satoshi
+   5bd71d3dc320  ubuntu:20.04  "/bin/bash"  15 minutes ago  Up 15 minutes         brave_goodall
+   ```
+   Get the IP address:
+   ```
+   host$ docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' 353d6cabdce7
+   172.17.0.3
+   ```
+   Run curl to check the output
+   ```
+   host$ curl --user 'None:None' --insecure https://172.17.0.3:8443/api/v1/status
+   {"success": true, "data": {"load": [6.31, 6.25, 6.16], "memory": {"MemTotal": 128808.98828125, "MemFree": 46842.36328125, "MemAvailable": 101206.5234375}, "disk": {"total": 78124.0, "available": 24148.8515625}, "running": [], "terminating": false}}
+   ```
+
+#### Advanced
+
+You can add the `manager.json` file with your own configs, like this one:
+```
+{
+  "listen_host": "",
+  "listen_port": 8443,
+  "auth_user": "<MANAGER USER>",
+  "auth_password": "<MANAGER PASSWORD>",
+  "agent_listen_port": 9443,
+  "agent_auth_user": "None",
+  "agent_auth_password": "None",
+  "agent_upload_workers": 4
+}
+```
+
+Specific Manager configs are described [here](/state-of-the-art/BlendNet/blob/master/BlendNet/Manager.py#L17).
+
+### 5. Add Agent to the Manager
+
+Now we need to tell the Manager about the started Agent to register and use it. Execute
+the next command with the appropriate parameters:
+```
+host$ curl --user 'None:None' --insecure -X PUT https://172.17.0.3:8443/api/v1/agent/agent-1/config \
+           --data '{"address": "172.17.0.2", "port": 9443, "auth_user": "None", "auth_password": "None"}'
+```
