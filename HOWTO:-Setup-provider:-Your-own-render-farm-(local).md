@@ -259,7 +259,6 @@ see the whole process:
 `blendnet` in the list of addons, open it and choose the Provider:
 
    [[doc/blender_prefs_local_provider.png|alt=Preferences - BlendNet Addon Local Provider]]
-
 2. Set the Manager configuration as described above:
    * `Address` - IP or DN of the Manager, in our case it's "172.17.0.3"
    * `CA certificate` - we using simple self-signed certificate, so choose it
@@ -271,21 +270,17 @@ see the whole process:
 4. Close the preferences and switch to your Scene `Render Properties` tab. Make sure `Cycles`
 is choosen as the Render Engine. If everything is setup properly - you will see the next pic:
 
-  [[doc/blender_manager_local_provider.png|alt=Scene - BlendNet Addon Manager UI 1]]
-
+   [[doc/blender_manager_local_provider.png|alt=Scene - BlendNet Addon Manager UI 1]]
 5. Now it's just an empty Manager, but we need the connected Agent, so scroll down and find
 `Agents (0)` panel with `+` button:
 
-  [[doc/blender_manager_local_provider_add_agent-1.png|alt=Scene - BlendNet Addon Manager Agents UI]]
-
+   [[doc/blender_manager_local_provider_add_agent-1.png|alt=Scene - BlendNet Addon Manager Agents UI]]
 6. Right now there is no agents, so click to `+` button and put the required params into the popup:
 
-  [[doc/blender_manager_local_provider_add_agent-2.png|alt=Scene - BlendNet Addon Agent popup]]
-
+   [[doc/blender_manager_local_provider_add_agent-2.png|alt=Scene - BlendNet Addon Agent popup]]
 7. Click `Ok` button and shortly you will see that the agent was added to the list"
 
-  [[doc/blender_manager_local_provider_add_agent-3.png|alt=Scene - BlendNet Addon Agent added]]
-
+   [[doc/blender_manager_local_provider_add_agent-3.png|alt=Scene - BlendNet Addon Agent added]]
 8. If everything was setup correctly - you can open your project and click `Run Image Task` to
 get the results of your hard work.
 
