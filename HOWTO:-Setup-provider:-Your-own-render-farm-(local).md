@@ -71,7 +71,7 @@ BlendNet addon.
 blender and the certificate:
    ```
    host$ docker run --rm --volume="$HOME/Work/state-of-the-art/BlendNet:/srv/blendnet:ro" \
-           --volume="$HOME/local/blender-2.83.5-linux64:/srv/blender:ro" \
+           --volume="$HOME/local/blender-2.90.0-linux64:/srv/blender:ro" \
            --volume="$PWD:/tmp/cert:ro" \
            -m 4G --cpus 4 -it ubuntu:20.04
    ```
@@ -89,18 +89,21 @@ blender and the certificate:
    ```
    Output:
    ```
-   Blender 2.83.5 (hash c2b144df395f built 2020-08-19 06:05:02)
-   found bundled python: /srv/blender/2.83/python
+   Blender 2.90.0 (hash 0330d1af29c0 built 2020-08-31 11:54:54)
+   found bundled python: /srv/blender/2.90/python
    INFO: Found provider "gcp"
    WARN: Unable to load "gcp" provider due to init error: [Errno 2] No such file or directory: 'gcloud': 'gcloud'
    INFO: Found provider "local"
    INFO: Found provider "aws"
    WARN: Metadata is not available
-   INFO: Importing manager/agent from "local" provider
+   INFO: Importing base from "local" provider
    DEBUG: Disabled stdout/stderr buffering
    DEBUG: Creating Agent instance
    INFO: using the cache directory "./BlendNet_cache"
    DEBUG: Starting tasks watcher
+   DEBUG: Creating Processor
+   Adding PUT path "agent/*/config"
+   Adding GET path "agent"
    Adding GET path "info"
    Adding GET path "log"
    Adding PUT path "task/*/file/**"
@@ -134,7 +137,7 @@ with docker it's quite simple:
    Run curl to check the output
    ```
    host$ curl --user 'None:None' --insecure https://172.17.0.2:9443/api/v1/info
-   {"success": true, "data": {"engine": "Agent", "platform": {"python_info": "3.7.4 (default, Oct  8 2019, 15:23:02) \n[GCC 6.3.1 20170216 (Red Hat 6.3.1-3)]", "system": "Linux", "arch": "x86_64", "name": "5bd71d3dc320", "details": "Linux-5.4.0-050400-generic-x86_64-with-debian-bullseye-sid", "cpu": 48}, "blender": {"version": [2, 83, 5], "version_string": "2.83.5", "build_date": "2020-08-19", "render_threads": 48}}}
+   {"success": true, "data": {"engine": "Agent", "platform": {"python_info": "3.7.7 (default, Jul  9 2020, 12:52:49) \n[GCC 9.3.1 20200408 (Red Hat 9.3.1-2)]", "system": "Linux", "arch": "x86_64", "name": "0bdb7615b951", "details": "Linux-5.4.0-050400-generic-x86_64-with-debian-bullseye-sid", "cpu": 48}, "blender": {"version": [2, 90, 0], "version_string": "2.90.0", "build_date": "2020-08-31", "render_threads": 48}}}
    ```
 
 So now the Agent is started, unfortunately it can't determine the right amount of CPUs,
@@ -163,25 +166,32 @@ let's start one:
 1. Same as in Agent
 2. Same as in Agent
 3. Same as in Agent
-4. Let's run the Manager:
+4. Manager need to know what kind of CA cert to use, so let's copy the `server.crt` to use as CA:
+   ```
+   docker$ cp server.crt ca.crt
+   ```
+5. Let's run the Manager:
    ```
    docker$ /srv/blender/blender -b -noaudio -P /srv/blendnet/manager.py
    ```
    Output:
    ```
-   Blender 2.83.5 (hash c2b144df395f built 2020-08-19 06:05:02)
-   found bundled python: /srv/blender/2.83/python
+   Blender 2.90.0 (hash 0330d1af29c0 built 2020-08-31 11:54:54)
+   found bundled python: /srv/blender/2.90/python
    INFO: Found provider "gcp"
    WARN: Unable to load "gcp" provider due to init error: [Errno 2] No such file or directory: 'gcloud': 'gcloud'
    INFO: Found provider "local"
    INFO: Found provider "aws"
    WARN: Metadata is not available
-   INFO: Importing manager/agent from "local" provider
+   INFO: Importing base from "local" provider
    DEBUG: Disabled stdout/stderr buffering
    DEBUG: Creating Manager instance
    INFO: using the cache directory "./BlendNet_cache"
    DEBUG: Starting tasks watcher
+   DEBUG: Creating Processor
    Adding GET path "agent/*/log"
+   Adding PUT path "agent/*/config"
+   Adding GET path "agent"
    Adding GET path "info"
    Adding GET path "log"
    Adding PUT path "task/*/file/**"
@@ -200,7 +210,7 @@ let's start one:
    Adding GET path "task"
    Serving at ('', 8443)
    ```
-5. Let's check the Manager availability. You will need to find the IP address of the Manager,
+6. Let's check the Manager availability. You will need to find the IP address of the Manager,
 with docker it's quite simple:
    ```
    host$ docker ps
@@ -216,7 +226,7 @@ with docker it's quite simple:
    Run curl to check the output
    ```
    host$ curl --user 'None:None' --insecure https://172.17.0.3:8443/api/v1/status
-   {"success": true, "data": {"load": [6.31, 6.25, 6.16], "memory": {"MemTotal": 128808.98828125, "MemFree": 46842.36328125, "MemAvailable": 101206.5234375}, "disk": {"total": 78124.0, "available": 24148.8515625}, "running": [], "terminating": false}}
+   {"success": true, "data": {"load": [5.02, 8.48, 7.47], "memory": {"MemTotal": 128808.98828125, "MemFree": 45314.27734375, "MemAvailable": 100215.40625}, "disk": {"total": 78124.0, "available": 24148.7265625}, "running": [], "terminating": false}}
    ```
 
 #### Advanced
