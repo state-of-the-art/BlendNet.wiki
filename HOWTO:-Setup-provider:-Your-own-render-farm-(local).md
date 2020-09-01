@@ -122,7 +122,14 @@ blender and the certificate:
    Adding GET path "task"
    Serving at ('', 9443)
    ```
-5. Let's check the Agent availability. You will need to find the IP address of the Agent,
+5. You need to find the IP address of the host where Agent is running. Usually it's enough to
+run `ip a`, `ifconfig` or check the network settings on the host. For my Agent it's `172.17.0.2`.
+
+So now the Agent is started, unfortunately it can't determine the right amount of CPUs,
+bit at least it shows the information - means the Agent is working properly.
+
+#### Advanced:
+* You can check the Agent availability. You will need to find the IP address of the Agent,
 with docker it's quite simple:
    ```
    host$ docker ps
@@ -139,21 +146,15 @@ with docker it's quite simple:
    host$ curl --user 'None:None' --insecure https://172.17.0.2:9443/api/v1/info
    {"success": true, "data": {"engine": "Agent", "platform": {"python_info": "3.7.7 (default, Jul  9 2020, 12:52:49) \n[GCC 9.3.1 20200408 (Red Hat 9.3.1-2)]", "system": "Linux", "arch": "x86_64", "name": "0bdb7615b951", "details": "Linux-5.4.0-050400-generic-x86_64-with-debian-bullseye-sid", "cpu": 48}, "blender": {"version": [2, 90, 0], "version_string": "2.90.0", "build_date": "2020-08-31", "render_threads": 48}}}
    ```
-
-So now the Agent is started, unfortunately it can't determine the right amount of CPUs,
-bit at least it shows the information - means the Agent is working properly.
-
-#### Advanced:
-
-You can add the `agent.json` file with your own configs, like this one:
-```
-{
-  "listen_host": "",
-  "listen_port": 9443,
-  "auth_user": "<AGENT USER>",
-  "auth_password": "<AGENT PASSWORD>"
-}
-```
+* You can add the `agent.json` file with your own configs, like this one:
+   ```
+   {
+     "listen_host": "",
+     "listen_port": 9443,
+     "auth_user": "<AGENT USER>",
+     "auth_password": "<AGENT PASSWORD>"
+   }
+   ```
 
 Specific Agent configs are described [here](/state-of-the-art/BlendNet/blob/master/BlendNet/Agent.py#L15).
 
@@ -210,8 +211,12 @@ let's start one:
    Adding GET path "task"
    Serving at ('', 8443)
    ```
-6. Let's check the Manager availability. You will need to find the IP address of the Manager,
-with docker it's quite simple:
+6. You need to find the IP address of the host where Manager is running. Usually it's enough to
+run `ip a`, `ifconfig` or check the network settings on the host. For my Manager it's `172.17.0.3`.
+
+#### Advanced
+* You can ping the manager to check that it's working or not. You will need to find the IP address
+of the Manager, with docker it's quite simple:
    ```
    host$ docker ps
    CONTAINER ID  IMAGE         COMMAND      CREATED         STATUS         PORTS  NAMES
@@ -228,29 +233,64 @@ with docker it's quite simple:
    host$ curl --user 'None:None' --insecure https://172.17.0.3:8443/api/v1/status
    {"success": true, "data": {"load": [5.02, 8.48, 7.47], "memory": {"MemTotal": 128808.98828125, "MemFree": 45314.27734375, "MemAvailable": 100215.40625}, "disk": {"total": 78124.0, "available": 24148.7265625}, "running": [], "terminating": false}}
    ```
-
-#### Advanced
-
-You can add the `manager.json` file with your own configs, like this one:
-```
-{
-  "listen_host": "",
-  "listen_port": 8443,
-  "auth_user": "<MANAGER USER>",
-  "auth_password": "<MANAGER PASSWORD>",
-  "agent_listen_port": 9443,
-  "agent_auth_user": "None",
-  "agent_auth_password": "None",
-  "agent_upload_workers": 4
-}
-```
+* You can add the `manager.json` file with your own configs, like this one:
+   ```
+   {
+     "listen_host": "",
+     "listen_port": 8443,
+     "auth_user": "<MANAGER USER>",
+     "auth_password": "<MANAGER PASSWORD>",
+     "agent_listen_port": 9443,
+     "agent_auth_user": "None",
+     "agent_auth_password": "None",
+     "agent_upload_workers": 4
+   }
+   ```
 
 Specific Manager configs are described [here](/state-of-the-art/BlendNet/blob/master/BlendNet/Manager.py#L17).
 
-### 5. Add Agent to the Manager
+### 5. Setup Addon and add Agent to the Manager
 
-Now we need to tell the Manager about the started Agent to register and use it. Execute
-the next command with the appropriate parameters:
+Now we need to tell the Manager about the started Agent to register and use it. But prior to that
+BlendNet Addon should be setup properly. It is different from the usual cloud provider, so let's
+see the whole process:
+
+1. First of all you need to go to Blender `Preferences` and choose `Add-ons` tab. After that find
+`blendnet` in the list of addons, open it and choose the Provider:
+
+   [[doc/blender_prefs_local_provider.png|alt=Preferences - BlendNet Addon Local Provider]]
+
+2. Set the Manager configuration as described above:
+   * `Address` - IP or DN of the Manager, in our case it's "172.17.0.3"
+   * `CA certificate` - we using simple self-signed certificate, so choose it
+   * `Port` - will be used to establish the connection, default "8443" is fine in our case
+   * `User` and `Password` - in our case it's Manager default "None" and "None".
+3. Set the Agent configurations - it will be used by default in the popup later:
+   * `Port` - we used Agent defaults, so "9443" will be fine for us
+   * `User` and `Password` - defaults for Agent is "None" and "None", so use them.
+4. Close the preferences and switch to your Scene `Render Properties` tab. Make sure `Cycles`
+is choosen as the Render Engine. If everything is setup properly - you will see the next pic:
+
+  [[doc/blender_manager_local_provider.png|alt=Scene - BlendNet Addon Manager UI 1]]
+
+5. Now it's just an empty Manager, but we need the connected Agent, so scroll down and find
+`Agents (0)` panel with `+` button:
+
+  [[doc/blender_manager_local_provider_add_agent-1.png|alt=Scene - BlendNet Addon Manager Agents UI]]
+
+6. Right now there is no agents, so click to `+` button and put the required params into the popup:
+
+  [[doc/blender_manager_local_provider_add_agent-2.png|alt=Scene - BlendNet Addon Agent popup]]
+
+7. Click `Ok` button and shortly you will see that the agent was added to the list"
+
+  [[doc/blender_manager_local_provider_add_agent-3.png|alt=Scene - BlendNet Addon Agent added]]
+
+8. If everything was setup correctly - you can open your project and click `Run Image Task` to
+get the results of your hard work.
+
+#### Advanced
+You can use commandline to add Agent to the Manager:
 ```
 host$ curl --user 'None:None' --insecure -X PUT https://172.17.0.3:8443/api/v1/agent/agent-1/config \
            --data '{"address": "172.17.0.2", "port": 9443, "auth_user": "None", "auth_password": "None"}'
