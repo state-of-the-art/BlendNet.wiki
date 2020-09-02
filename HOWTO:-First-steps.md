@@ -42,6 +42,8 @@ You just downloaded the required files - it's time to install the addon and get 
 
 You need to choose the provider to allow BlendNet to use the proper resources. Those providers setup are quite different, so please check the additional documents:
 * [[HOWTO: Setup provider: Google Cloud Platform (GCP)]]
+* [[HOWTO: Setup provider: Amazon Web Services (AWS)]]
+* [[HOWTO: Setup provider: Your own render farm (local)]]
 
 ## Run Manager
 
