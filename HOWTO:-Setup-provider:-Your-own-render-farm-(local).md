@@ -125,8 +125,7 @@ blender and the certificate:
 5. You need to find the IP address of the host where Agent is running. Usually it's enough to
 run `ip a`, `ifconfig` or check the network settings on the host. For my Agent it's `172.17.0.2`.
 
-So now the Agent is started, unfortunately it can't determine the right amount of CPUs,
-bit at least it shows the information - means the Agent is working properly.
+We just started one Agent, but of course you can run as much Agents as you want.
 
 #### Advanced:
 * You can check the Agent availability. You will need to find the IP address of the Agent,
@@ -146,6 +145,8 @@ with docker it's quite simple:
    host$ curl --user 'None:None' --insecure https://172.17.0.2:9443/api/v1/info
    {"success": true, "data": {"engine": "Agent", "platform": {"python_info": "3.7.7 (default, Jul  9 2020, 12:52:49) \n[GCC 9.3.1 20200408 (Red Hat 9.3.1-2)]", "system": "Linux", "arch": "x86_64", "name": "0bdb7615b951", "details": "Linux-5.4.0-050400-generic-x86_64-with-debian-bullseye-sid", "cpu": 48}, "blender": {"version": [2, 90, 0], "version_string": "2.90.0", "build_date": "2020-08-31", "render_threads": 48}}}
    ```
+   Unfortunately it can't determine the right amount of CPUs, bit at least it shows
+   the information - means the Agent is working properly.
 * You can add the `agent.json` file with your own configs, like this one:
    ```
    {
@@ -278,7 +279,8 @@ is choosen as the Render Engine. If everything is setup properly - you will see 
 6. Right now there is no agents, so click to `+` button and put the required params into the popup:
 
    [[doc/blender_manager_local_provider_add_agent-2.png|alt=Scene - BlendNet Addon Agent popup]]
-7. Click `Ok` button and shortly you will see that the agent was added to the list"
+7. Click `Ok` button and shortly you will see that the agent was added to the list".
+The same way you can add all the prepared Agents to the Manager.
 
    [[doc/blender_manager_local_provider_add_agent-3.png|alt=Scene - BlendNet Addon Agent added]]
 8. If everything was setup correctly - you can open your project and click `Run Image Task` to
