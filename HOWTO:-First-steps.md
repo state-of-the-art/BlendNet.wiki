@@ -45,7 +45,14 @@ You need to choose the provider to allow BlendNet to use the proper resources. T
 * [[HOWTO: Setup provider: Amazon Web Services (AWS)]]
 * [[HOWTO: Setup provider: Your own render farm (local)]]
 
-## Run Manager
+
+## General step-by-step
+
+These steps are here to show the practices which will help with understanding how BlendNet
+is working in general. Those should not change much over the time, but expect some improvements
+in the latest versions.
+
+### Run the Manager
 
 1. Open Render tab
 2. Switch `Engine` to "Cycles" and you will see `BlendNet Render` panel
@@ -61,14 +68,14 @@ You need to choose the provider to allow BlendNet to use the proper resources. T
 
 The same button, but with "X" icon you could use to stop the manager and it's agents.
 
-## Save project
+### Save project
 
 You need to save the project somewhere - BlendNet will use the project directory to store temp files and results.
 
 1. From menu `File` select `Save As` and save the project somewhere
 2. If you want to store the results in the project - go to `Context` and change `Output Path` to "//out/" for example to store render in the "project dir/out" folder.
 
-## Run the first render task
+### Run the first render task
 
 Now when project is saved and Manager is Active you can actually run the task.
 
@@ -86,7 +93,7 @@ Right after publishing the task - BlendNet Manager is working on it: scheduling 
 
 [[doc/gcp_instances_manager_agents.png|alt=GCP - started manager and agents]]
 
-## Open Task Preview
+### Open Task Preview
 
 BlendNet can render multiple tasks at once - so the usual render window is acting slightly different: The render process is just a preview of what's happening on the Manager - you can cancel updating the preview, but BlendNet will continue to execute tasks until they will be completed even if the Blender will be closed.
 
@@ -101,7 +108,7 @@ BlendNet can render multiple tasks at once - so the usual render window is actin
 
    [[doc/blender_render_blendnet_running_task_preview_completed.png|alt=Render - Task Preview completed]]
 
-## Running another task
+### Running another task
 
 1. Just click on the `Run Image Task` again:
 
@@ -112,7 +119,7 @@ BlendNet can render multiple tasks at once - so the usual render window is actin
 
 You can have a number of pending tasks in the list and switch between them when Preview is open - it will automatically switch between previews of the selected tasks.
 
-## In the end
+### In the end
 
 When all the tasks are completed - manager waiting for 5 minutes and stopping the agents to save your money.
 
