@@ -6,7 +6,7 @@ You can check [the video for BlendNet v0.2](https://youtu.be/VGZvweh1tb4) which 
 
 ## Requirements
 
-You should have installed Blender >= 2.8 (2.80, 2.81, 2.82, 2.83, 2.9 etc)
+You should have installed Blender >= 2.8 (2.80, 2.81, 2.82, 2.83, 2.90, etc...)
 
 ## Download BlendNet
 
@@ -33,10 +33,10 @@ You just downloaded the required files - it's time to install the addon and get 
 7. Now you need to activate it by click on checkbox:
 
    [[doc/blender_prefs_addon_enable.png|alt=Preferences - Enabling addon]]
-8. If you configured your gcloud utility properly - you will see info about it and available global settings:
+8. If you are on the fresh installation - you will probably see this picture:
 
    [[doc/blender_prefs_addon_info.png|alt=Preferences - Info and settings]]
-9. You can leave the settings by default - but make sure that `Session ID` is generated
+9. And there the basic installation is completed, now you need to choose...
 
 ## Choose provider
 
