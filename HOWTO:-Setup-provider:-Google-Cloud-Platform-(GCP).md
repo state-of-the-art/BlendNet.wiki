@@ -34,11 +34,35 @@ BlendNet reuses logic from the Google provided gcloud SDK to interace with GCP A
 
 You will need to enable the Compute API in [Cloud Console](https://console.cloud.google.com/) - just go into `Navigation Menu --> Compute Engine --> VM Instances` and wait until the page will notify you that the operation is completed (should take ~2 mins).
 
-## 5. Done
+## 5. Setup Addon and the Manager
 
-Now it's done and BlendNet should be able to perform the first render with GCP provider. Default parameters allows to run 1 Manager (1CPU) and 3 Agents (2CPU each) - just about the limit Google gives you by default.
+Now gcloud is ok and BlendNet should be able to perform the first render with GCP provider.
+Default parameters allows to run 1 Manager (1CPU) and 3 Agents (2CPU each) - just about the
+limit Google gives you by default.
 
-In case you need more - you can go to BlendNet addon settings, check the quotas info and maybe some warnings if the quotas is not good. For example for new projects preemptible CPUs is not available - so you can't use those cheap resources for rendering. And you will need to request to increase [those quotas](https://console.cloud.google.com/iam-admin/quotas/details;servicem=compute.googleapis.com;metricm=compute.googleapis.com%2Fpreemptible_cpus) to some required value (and most probably had a conversation with sales about that).
+In case you need more - you can go to BlendNet addon settings, check the quotas info and
+maybe some warnings if the quotas is not good. For example for new projects preemptible
+CPUs is not available - so you can't use those cheap resources for rendering. And you will
+need to request to increase [those quotas](https://console.cloud.google.com/iam-admin/quotas/details;servicem=compute.googleapis.com;metricm=compute.googleapis.com%2Fpreemptible_cpus)
+to some required value (and most probably had a conversation with sales about that).
+
+1. Let's go and check what you should see in the BlendNet addon preferences now:
+
+   [[doc/blender_prefs_addon_gcp_provider.png|alt=Preferences - BlendNet Addon GCP Provider]]
+2. The settings by default should be good enough for the first run.
+3. Close the preferences and switch to your Scene `Render Properties` tab. Make sure `Cycles`
+is choosen as the Render Engine. If everything is setup properly - you will see the next pic:
+
+   [[doc/blender_scene_gcp_provider.png|alt=Scene - BlendNet Addon Scene UI GCP]]
+4. First of all you will need to start the Manager by pressing `+` button on the `Manager` panel,
+that will allocate the instance in GCP cloud and mark Manager as "Active" and will show its info:
+
+   [[doc/blender_scene_gcp_manager_active.png|alt=Scene - BlendNet Addon Scene UI Manager Active]]
+5. If you see that - it's time to open your project and click `Run Image Task` to get the results
+of your hard work (please [check the general practices on the **First steps** page](HOWTO%3A-First-steps#general-step-by-step)
+to get how to do that).
+
+   [[doc/blender_gcp_provider_render.png|alt=Scene - BlendNet Addon GCP Provider render]]
 
 ## Addon: useful gcloud commands
 
