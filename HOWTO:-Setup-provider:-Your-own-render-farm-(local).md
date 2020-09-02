@@ -286,6 +286,8 @@ The same way you can add all the prepared Agents to the Manager.
 8. If everything was setup correctly - you can open your project and click `Run Image Task` to
 get the results of your hard work.
 
+   [[doc/blender_local_provider_render.png|alt=Scene - BlendNet Addon Local Provider render]]
+
 #### Advanced
 You can use commandline to add Agent to the Manager:
 ```
