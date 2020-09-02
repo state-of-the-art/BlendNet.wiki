@@ -290,8 +290,9 @@ to get how to do that).
    [[doc/blender_local_provider_render.png|alt=Scene - BlendNet Addon Local Provider render]]
 
 #### Advanced
-You can use commandline to add Agent to the Manager:
-```
-host$ curl --user 'None:None' --insecure -X PUT https://172.17.0.3:8443/api/v1/agent/agent-1/config \
-           --data '{"address": "172.17.0.2", "port": 9443, "auth_user": "None", "auth_password": "None"}'
-```
+* You can use commandline to add Agent to the Manager:
+   ```
+   host$ curl --user 'None:None' --insecure -X PUT https://172.17.0.3:8443/api/v1/agent/agent-1/config \
+              --data '{"address": "172.17.0.2", "port": 9443, "auth_user": "None", "auth_password": "None"}'
+   ```
+* Check how to properly automate your BlendNet render farm here: [[HOWTO: Use BlendNet without addon]]
