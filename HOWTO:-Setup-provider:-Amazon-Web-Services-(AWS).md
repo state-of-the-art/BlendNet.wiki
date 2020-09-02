@@ -21,7 +21,7 @@ The creds are needed to enter into AWS cli configuration in step 3.
 
 1. Go to https://console.aws.amazon.com/iam/home#/security_credentials and open `Access keys` panel.
 
-   [[doc/aws_security_creds-2.png|alt=AWS - Security Credentials 1]]
+   [[doc/aws_security_creds-1.png|alt=AWS - Security Credentials 1]]
 2. Click on `Create New Access Key` button and show or download the access key
 
    [[doc/aws_security_creds-2.png|alt=AWS - Security Credentials 2]]
