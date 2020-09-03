@@ -18,6 +18,44 @@ should already have the required rights to access buckets & GCE.
 * Firewall rules - Addon should have access to the newly created/started Manager port (default 8443)
 on the external IP. So make sure that the rule was created by the Addon properly.
 
+### Handy get log for Manager and Agents
+
+In version 0.3 BlendNet can provide the logs without asking you to go in the Cloud Console or into
+the Manager or Agents nodes. You just need to know that those logs are available only if the Manager
+or Agent service is actually active (means running) and to locate the required buttons in the Addon
+scene interface:
+
+[[doc/addon_manager_agents_get_log.png|alt=Addon Scene - Get Logs button for Manager and Agent]]
+
+Notice - that you can't get the logs if the Manager or Agent have issues with startup. You will have
+to check the deployment logs in the Cloud Console in this case.
+
+#### Manager log
+
+When you click on `Get Manager Log` button - Addon will request the service log from the Manager,
+which could contain any related to the Manager logic errors, like:
+* Can't receive the task configuration
+* Can't start the Agents
+* The Agent was terminated and it's working on recreation of the instance
+* Any exceptions also should be available there
+
+So if your Agents are not starting, or you see some issues with the rendering process - it's a good
+idea to check the Manager log.
+
+#### Agent log
+
+If you're worrying about "how the Agent is doing" - you can click on the small text button near the
+Agent name - and it will request (from the Manager, which controlling the Agents) the specific Agent
+log file. You will see there:
+* What kind of files was uploaded
+* How the subrender task was configured
+* How the Agent is handling the rendering process
+* Memory overloading and specific render errors
+* Alot of debug information
+
+So it's really useful to dig into the rendering process itself, if you see some artifacts or the
+result is looking wrong - it's a good place to start your debug journey.
+
 ### Advanced users
 
 Check the Blender stdout - run it using a console and you will see some debug messages from BlendNet.
