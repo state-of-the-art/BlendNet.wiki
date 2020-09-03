@@ -237,6 +237,9 @@ of the Manager, with docker it's quite simple:
 * You can add the `manager.json` file with your own configs, like this one:
    ```
    {
+     "name": "my-turbo-blendnet-manager",
+     "ip": "<IP OR NS TO OVERRIDE THE resources Manager IP>",
+     "internal_ip": "<IP OR NS TO OVERRIDE THE resources Manager INTERNAL_IP>",
      "listen_host": "",
      "listen_port": 8443,
      "auth_user": "<MANAGER USER>",
