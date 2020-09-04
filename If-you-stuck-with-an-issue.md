@@ -18,22 +18,27 @@ should already have the required rights to access buckets & GCE.
 * Firewall rules - Addon should have access to the newly created/started Manager port (default 8443)
 on the external IP. So make sure that the rule was created by the Addon properly.
 
-### Handy get log for Manager and Agents
+You can use `Node Log` in the Manager panel to get access to the instance serial console log and check
+if the deployment of BlendNet & Blender was completed correctly. Unfortunately on AWS this log makes
+not so much sense (seriously delayed and stuck somewhere after the blender unpacking), but still can
+give something.
+
+### Handy get log for Manager and Agents services
 
 In version 0.3 BlendNet can provide the logs without asking you to go in the Cloud Console or into
-the Manager or Agents nodes. You just need to know that those logs are available only if the Manager
-or Agent service is actually active (means running) and to locate the required buttons in the Addon
-scene interface:
+the Manager or Agents nodes. You just need to locate the required buttons in the Addon scene
+interface:
 
 [[doc/addon_manager_agents_get_log.png|alt=Addon Scene - Get Logs button for Manager and Agent]]
 
-Notice - that you can't get the logs if the Manager or Agent have issues with startup. You will have
-to check the deployment logs in the Cloud Console in this case.
+Notice - There is 2 types of logs buttons for Manager and Agent:
+* When the node is started, but service is not active - `Node Log` button becomes enabled
+* When the service is active - `Service Log` button becomes enabled.
 
 #### Manager log
 
-When you click on `Get Manager Log` button - Addon will request the service log from the Manager,
-which could contain any related to the Manager logic errors, like:
+When you click on `Service Log` button in the Manager panel - Addon will request the service log
+from the Manager, which could contain any related to the Manager logic errors, like:
 * Can't receive the task configuration
 * Can't start the Agents
 * The Agent was terminated and it's working on recreation of the instance
@@ -52,6 +57,9 @@ log file. You will see there:
 * How the Agent is handling the rendering process
 * Memory overloading and specific render errors
 * Alot of debug information
+
+Notice - the `Node Log` button will be replaced with `Service Log` button when the Agent will
+reach the Active state.
 
 So it's really useful to dig into the rendering process itself, if you see some artifacts or the
 result is looking wrong - it's a good place to start your debug journey.
