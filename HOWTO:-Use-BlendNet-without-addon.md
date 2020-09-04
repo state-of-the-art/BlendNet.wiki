@@ -210,7 +210,7 @@ save the output. Result contains the next items:
    ```
    $ curl -u 'None:None' --insecure -o mytask-1-composite.png "https://localhost:8443/api/v1/task/mytask-1/status/result/composite
    $ file mytask-1-composite.png
-   TODO
+   mytask-1-composite.png: PNG image data, 1920 x 1080, 8-bit/color RGBA, non-interlaced
    ```
 
 As you can see - you can do almost anything and automate your render farm as much as
