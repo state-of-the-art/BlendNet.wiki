@@ -14,7 +14,11 @@ They use the Client, which implements the core functionality and all the common
 interfaces for both parties. So you can just import those modules in your project
 and use them to communicate with the Manager or the Agent.
 
-## CLI
+## CLI & API
+
+The BlendNet API is json-based and quite easy to use, just follow it:
+
+### Request practices
 
 Also you can skip the python and use just a regular console utils (like `curl`
 or `wget`) to communicate with the services. They are quite frendly and will tell
@@ -35,6 +39,9 @@ you can put `--cacert ca.crt` instead, if you properly configured the environmen
 and the whole certificate structure to validate the certificate signature.
 * `https://localhost:8443/` - is URL protocol, address and port. Also it could
 contain path like in the next command:
+
+#### API possible requests
+
 ```
 $ curl --user 'None:None' --insecure https://localhost:8443/api/v1
 {"success": false, "message": "Invalid request", "endpoints": {"get": {"agent": {"*": {"log": {"?": "Returns the information about the task"}}}, "info": {"?": "Return information about the server system"}, "log": {"?": "Return the captured log"}, "resources": {"?": "Returns the available resources"}, "status": {"?": "Returns the current status of the server"}, "task": {"*": {"?": "Returns the information about the task", "details": {"?": "Return detailed execution information about the task"}, "file": {"**": {"?": "Returns the information about the task file"}, "?": "Returns the information about the task file list"}, "messages": {"?": "Return execution messages of the task"}, "status": {"result": {"*": {"?": "Streams the task result image for preview or render"}}, "?": "Return execution status information of the task"}, "run": {"?": "Mark task as ready to be executed"}, "stop": {"?": "Stop the task execution"}}, "?": "Returns list of existing tasks on the server"}}, "delete": {"agent": {"*": {"?": "Remove the custom agent from the pool"}}, "task": {"*": {"?": "Remove not running task from the task list"}}}, "put": {"agent": {"*": {"config": {"?": "Set the custom agent configuration as json (max 128KB)"}}}, "task": {"*": {"file": {"**": {"?": "Upload file required to execute task"}}, "config": {"?": "Set the configuration of task as json (max 512KB)"}}}}}}
@@ -97,10 +104,16 @@ endpoints:
         config:
           "?": Set the configuration of task as json (max 512KB)
 ```
+
+#### Getting the service status
+
+Status is a simple and common request for both Manager and Agent:
 ```
 $ curl --user 'None:None' --insecure https://localhost:8443/api/v1/status
 {"success": true, "data": {"load": [4.4, 3.76, 3.4], "memory": {"MemTotal": 128808.98828125, "MemFree": 39758.55078125, "MemAvailable": 98616.375}, "disk": {"total": 78124.0, "available": 23295.44140625}, "running": ["testproject-2009020050-32-SQT"], "terminating": false}}
 ```
+
+#### Error messages
 
 It will also give you quite useful messages if you forgot to provide some parameters
 to the API call:
@@ -108,6 +121,15 @@ to the API call:
 $ curl --user 'None:None' --insecure https://localhost:8443/api/v1/agent/notexisting-agent/log
 {"success": false, "message": "Unable to find agent"}
 ```
+
+But overall it's easier to check the processors to understand what is required:
+* Manager: https://github.com/state-of-the-art/BlendNet/blob/master/manager.py#L20
+* Agent: https://github.com/state-of-the-art/BlendNet/blob/master/agent.py#L19
+* Common: https://github.com/state-of-the-art/BlendNet/blob/master/BlendNet/Server.py#L29
+* Provider:
+   * local: https://github.com/state-of-the-art/BlendNet/blob/master/BlendNet/providers/local/Processor.py
+   * etc...
+
 ### Upload and run the task
 
 And if you want to upload the blend file with dependencies to the Manager and run the
