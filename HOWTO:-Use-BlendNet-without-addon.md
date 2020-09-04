@@ -131,15 +131,16 @@ $ curl --user 'None:None' --insecure https://localhost:8443/api/v1/status
 {"success": true, "data": {"load": [4.4, 3.76, 3.4], "memory": {"MemTotal": 128808.98828125, "MemFree": 39758.55078125, "MemAvailable": 98616.375}, "disk": {"total": 78124.0, "available": 23295.44140625}, "running": ["testproject-2009020050-32-SQT"], "terminating": false}}
 ```
 
-It will also give you quite useful messages if you forgot to provide some
-parameters to the API call:
+It will also give you quite useful messages if you forgot to provide some parameters
+to the API call:
 ```
 $ curl --user 'None:None' --insecure https://localhost:8443/api/v1/agent/notexisting-agent/log
 {"success": false, "message": "Unable to find agent"}
 ```
+### Upload and run the task
 
-And if you want to upload the blend file with dependencies to the Manager and run
-the frame render task:
+And if you want to upload the blend file with dependencies to the Manager and run the
+frame render task:
 ```
 $ for f in blendcache_*/*000323* tex/* test-project.blend; do
     curl -u 'None:None' --insecure \
@@ -154,6 +155,63 @@ $ curl -u 'None:None' --insecure "https://localhost:8443/api/v1/task/mytask-1/ru
 
 **NOTE**: It's mandatory to use only relative paths - so make sure all your deps are
 in the same working directory as the main project blend file.
+
+### Getting the task status
+
+To check how it's going - you can request the status of a specific task:
+```
+$ curl -u 'None:None' --insecure "https://localhost:8443/api/v1/task/mytask-1/status
+{"success": true, "message": "Got task status info", "data": {
+  "name": "mytask-1",
+  "create_time": 1599206103,
+  "start_time": 1599206106,
+  "end_time": 1599206175,
+  "state": "COMPLETED",
+  "done": 1.0,
+  "project": "test-project.blend",
+  "samples": 50,
+  "seed": 686295367,
+  "frame": 32,
+  "samples_done": 50,
+  "remaining": 0,
+  "result": {
+    "preview": "6770d2c7cd2145d05c5e473e82777367034ad817",
+    "render": "02252f2b12cf8da6f452e2a34b7fe48d9172dc5c",
+    "compose": "58cac7ffd28473184af611a09885592eb0344ae4"
+  },
+  "start_time_actual": 1599206107,
+  "samples_per_workload": 10,
+  "samples_acquired": 50,
+  "workloads_taken": 5,
+  "results_processing": false
+}}
+```
+
+Here you can see how much frames left in `remaining`, percentage (0.0-1.0) in
+`done` and `state` will help to understand it's [current stage listed in enum here](/state-of-the-art/BlendNet/blob/master/BlendNet/TaskBase.py#L46).
+
+### Receiving the task results
+
+You can download the results pictures - just request the result streaming api and
+save the output. Result contains the next items:
+* `preview` is loose (DWAA) compressed single-layer EXR:
+   ```
+   $ curl -u 'None:None' --insecure -o mytask-1-render.exr "https://localhost:8443/api/v1/task/mytask-1/status/result/preview
+   $ file mytask-1-preview.exr
+   mytask-1-preview.exr: OpenEXR image data, version 2, storage: scanline, compression: unknown, dataWindow: (0 0)-(1919 1079), displayWindow: (0 0)-(1919 1079), lineOrder: increasing y
+   ```
+* `render` in multilayer looseless (ZIP) compressed EXR:
+   ```
+   $ curl -u 'None:None' --insecure -o mytask-1-render.exr "https://localhost:8443/api/v1/task/mytask-1/status/result/render
+   $ file mytask-1-render.exr
+   mytask-1-render.exr: OpenEXR image data, version 2, storage: scanline, compression: zip, dataWindow: (0 0)-(1919 1079), displayWindow: (0 0)-(1919 1079), lineOrder: increasing y
+   ```
+* `composite` saved in the user-defined output format:
+   ```
+   $ curl -u 'None:None' --insecure -o mytask-1-composite.png "https://localhost:8443/api/v1/task/mytask-1/status/result/composite
+   $ file mytask-1-composite.png
+   TODO
+   ```
 
 As you can see - you can do almost anything and automate your render farm as much as
 you need with using the BlendNet API.
