@@ -37,94 +37,65 @@ and the whole certificate structure to validate the certificate signature.
 contain path like in the next command:
 ```
 $ curl --user 'None:None' --insecure https://localhost:8443/api/v1
-{"success":false, "message":"Invalid request",
-   "endpoints":{
-      "get":{
-         "agent":{
-            "*":{
-               "log":{
-                  "?":"Returns the information about the task"
-               }
-            },
-            "?":"List the available custom agents"
-         },
-         "info":{
-            "?":"Return information about the server system"
-         },
-         "log":{
-            "?":"Return the captured log"
-         },
-         "status":{
-            "?":"Returns the current status of the server"
-         },
-         "task":{
-            "*":{
-               "?":"Returns the information about the task",
-               "details":{
-                  "?":"Return detailed execution information about the task"
-               },
-               "file":{
-                  "**":{
-                     "?":"Returns the information about the task file"
-                  },
-                  "?":"Returns the information about the task file list"
-               },
-               "messages":{
-                  "?":"Return execution messages of the task"
-               },
-               "status":{
-                  "result":{
-                     "*":{
-                        "?":"Streams the task result image for preview or render"
-                     }
-                  },
-                  "?":"Return execution status information of the task"
-               },
-               "run":{
-                  "?":"Mark task as ready to be executed"
-               },
-               "stop":{
-                  "?":"Stop the task execution"
-               }
-            },
-            "?":"Returns list of existing tasks on the server"
-         }
-      },
-      "delete":{
-         "agent":{
-            "*":{
-               "?":"Remove the custom agent from the pool"
-            }
-         },
-         "task":{
-            "*":{
-               "?":"Remove not running task from the task list"
-            }
-         }
-      },
-      "put":{
-         "agent":{
-            "*":{
-               "config":{
-                  "?":"Set the custom agent configuration as json (max 512KB)"
-               }
-            }
-         },
-         "task":{
-            "*":{
-               "file":{
-                  "**":{
-                     "?":"Upload file required to execute task"
-                  }
-               },
-               "config":{
-                  "?":"Set the configuration of task as json (max 512KB)"
-               }
-            }
-         }
-      }
-   }
-}
+{"success": false, "message": "Invalid request", "endpoints": {"get": {"agent": {"*": {"log": {"?": "Returns the information about the task"}}}, "info": {"?": "Return information about the server system"}, "log": {"?": "Return the captured log"}, "resources": {"?": "Returns the available resources"}, "status": {"?": "Returns the current status of the server"}, "task": {"*": {"?": "Returns the information about the task", "details": {"?": "Return detailed execution information about the task"}, "file": {"**": {"?": "Returns the information about the task file"}, "?": "Returns the information about the task file list"}, "messages": {"?": "Return execution messages of the task"}, "status": {"result": {"*": {"?": "Streams the task result image for preview or render"}}, "?": "Return execution status information of the task"}, "run": {"?": "Mark task as ready to be executed"}, "stop": {"?": "Stop the task execution"}}, "?": "Returns list of existing tasks on the server"}}, "delete": {"agent": {"*": {"?": "Remove the custom agent from the pool"}}, "task": {"*": {"?": "Remove not running task from the task list"}}}, "put": {"agent": {"*": {"config": {"?": "Set the custom agent configuration as json (max 128KB)"}}}, "task": {"*": {"file": {"**": {"?": "Upload file required to execute task"}}, "config": {"?": "Set the configuration of task as json (max 512KB)"}}}}}}
+```
+Easier to read in yaml:
+```
+success: false
+message: Invalid request
+endpoints:
+  get:
+    agent:
+      "*":
+        log:
+          "?": Returns the information about the task
+      "?": List the available custom agents
+    info:
+      "?": Return information about the server system
+    log:
+      "?": Return the captured log
+    status:
+      "?": Returns the current status of the server
+    task:
+      "*":
+        "?": Returns the information about the task
+        details:
+          "?": Return detailed execution information about the task
+        file:
+          "**":
+            "?": Returns the information about the task file
+          "?": Returns the information about the task file list
+        messages:
+          "?": Return execution messages of the task
+        status:
+          result:
+            "*":
+              "?": Streams the task result image for preview or render
+          "?": Return execution status information of the task
+        run:
+          "?": Mark task as ready to be executed
+        stop:
+          "?": Stop the task execution
+      "?": Returns list of existing tasks on the server
+  delete:
+    agent:
+      "*":
+        "?": Remove the custom agent from the pool
+    task:
+      "*":
+        "?": Remove not running task from the task list
+  put:
+    agent:
+      "*":
+        config:
+          "?": Set the custom agent configuration as json (max 512KB)
+    task:
+      "*":
+        file:
+          "**":
+            "?": Upload file required to execute task
+        config:
+          "?": Set the configuration of task as json (max 512KB)
 ```
 ```
 $ curl --user 'None:None' --insecure https://localhost:8443/api/v1/status
