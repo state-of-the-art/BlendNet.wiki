@@ -177,7 +177,7 @@ $ curl -u 'None:None' --insecure "https://localhost:8443/api/v1/task/mytask-1/st
   "samples_acquired": 50,
   "workloads_taken": 5,
   "results_processing": false,
-  "compose_filename": ".png"
+  "compose_filename": "out.png"
 }}
 ```
 
