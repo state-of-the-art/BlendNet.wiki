@@ -1,25 +1,38 @@
-This document describes how to setup your GCP account to use it in BlendNet. Overall the steps are quite the same as in [Google documentation](https://cloud.google.com/deployment-manager/docs/step-by-step-guide/installation-and-setup), but this document is more specific for BlendNet.
+This document describes how to setup your GCP account to use it in BlendNet. Overall the steps
+are quite the same as in [Google documentation](https://cloud.google.com/deployment-manager/docs/step-by-step-guide/installation-and-setup),
+but this document is more specific for BlendNet.
 
 ## Video reference
 
-Also you can watch video where GCP was used as a provider: https://youtu.be/VGZvweh1tb4?t=201s - it's going through all the steps to setup the GCP, so it could be better than just steps here.
+Also you can watch video where GCP was used as a provider: https://youtu.be/VGZvweh1tb4?t=201s -
+it's going through all the steps to setup the GCP, so it could be better than just steps here.
 
 ## 1. Login to GCP Console
 
-You will need to have a registered GCP email to activate Console https://console.cloud.google.com/ - login with the existing account or create a new one. If you don't have GCP activated - Google will ask you to enroll to [Free tier](https://cloud.google.com/free). It's free $300 to check the GCP with some limitations (for example cheap CPU's will not be available).
+You will need to have a registered GCP email to activate Console https://console.cloud.google.com/ -
+login with the existing account or create a new one. If you don't have GCP activated - Google will
+ask you to enroll to [Free tier](https://cloud.google.com/free). It's free $300 to check the GCP
+with some limitations (for example cheap CPU's will not be available).
 
 ## 2. Create new GCP project
 
-It's a good idea to create the new project and use it for your rendering. Just click on the project name in [Cloud Console](https://console.cloud.google.com/) and use `NEW PROJECT` button to do that.
+It's a good idea to create the new project and use it for your rendering. Just click on the project
+name in [Cloud Console](https://console.cloud.google.com/) and use `NEW PROJECT` button to do that.
 
 ## 3. Download & setup gcloud sdk
 
-BlendNet reuses logic from the Google provided gcloud SDK to interace with GCP API - so you need to install it on your computer (just follow https://cloud.google.com/sdk/docs/downloads-versioned-archives documentation). After that you will need to initialize it, choose the default project & region/zone. Execute those commands in your terminal:
-1. Connect your GCP account and choose the project to use (not needed for those users who enabled "Run `gcloud init`..." flag during installation)
+BlendNet reuses logic from the Google provided gcloud SDK to interface with GCP API - so you need
+to install it on your computer (just follow https://cloud.google.com/sdk/docs/downloads-versioned-archives documentation).
+After that you will need to initialize it (and make sure your system PATH env variable is changed
+to point to sdk bin dir, without it BlendNet can't find the gcloud utility and properly connect
+the provider), choose the default project & region/zone. Execute those commands in your terminal:
+1. Connect your GCP account and choose the project to use (not needed for those users who enabled
+"Run `gcloud init`..." flag during installation)
    ```
    $ gcloud init
    ```
-2. List the available regions and zones - you can choose the right ones for you - just read about that in google cloud documentation:
+2. List the available regions and zones - you can choose the right ones for you - just read about
+that in google cloud documentation:
    ```
    $ gcloud compute regions list
    $ gcloud compute zones list
@@ -32,7 +45,9 @@ BlendNet reuses logic from the Google provided gcloud SDK to interace with GCP A
 
 ## 4. Enable Compute API
 
-You will need to enable the Compute API in [Cloud Console](https://console.cloud.google.com/) - just go into `Navigation Menu --> Compute Engine --> VM Instances` and wait until the page will notify you that the operation is completed (should take ~2 mins).
+You will need to enable the Compute API in [Cloud Console](https://console.cloud.google.com/) -
+just go into `Navigation Menu --> Compute Engine --> VM Instances` and wait until the page will
+notify you that the operation is completed (should take ~2 mins).
 
 ## 5. Setup Addon and the Manager
 
