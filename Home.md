@@ -1,6 +1,6 @@
 Welcome to the BlendNet wiki!
 
-## HowTo's
+## Info
 
 Please check the documentation we have to make sure you understand how to work with this addon.
 
@@ -11,6 +11,7 @@ Please check the documentation we have to make sure you understand how to work w
 
 ### Advanced:
 * [[HOWTO: Use BlendNet without addon]]
+* [[High level task execution process]]
 
 ## Examples
 Projects to check what blendnet actually can do:
