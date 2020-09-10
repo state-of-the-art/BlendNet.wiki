@@ -137,7 +137,7 @@ frame render task:
 ```
 $ for f in blendcache_*/*000323* tex/* test-project.blend; do
     curl -u 'None:None' --insecure \
-      --header "X-Checksum-Sha1:$(shasum -a 1 "${f}" | cut -d ' ' -f 1)" \
+      --header "X-Checksum-Sha1:$(sha1sum -a 1 "${f}" | cut -d ' ' -f 1)" \
       --upload-file "${f}" "https://localhost:8443/api/v1/task/mytask-1/file/${f}"
   done
 $ curl -u 'None:None' --insecure -X PUT \
