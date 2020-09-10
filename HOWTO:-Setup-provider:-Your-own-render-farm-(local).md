@@ -25,32 +25,19 @@ third-party trusted CA to generate worldwide-trusted certificates.
 
 To generate a simple key and certificate (not prod-ready) use the next openssl command:
 ```
-host$ openssl req -x509 -nodes -newkey rsa:4096 -keyout server.key -out server.crt -days 365
+host$ openssl req -x509 -nodes -newkey rsa:4096 \
+        -keyout server.key -out server.crt -days 365 \
+        -subj "/C=US/ST=N/L=N/O=N/OU=N/CN=blendet-service"
 Can't load /home/user/.rnd into RNG
-140191281951168:error:2406F079:random number generator:RAND_load_file:Cannot open file:../crypto/rand/randfile.c:88:Filename=/home/user/.rnd
+140071220240832:error:2406F079:random number generator:RAND_load_file:Cannot open file:../crypto/rand/randfile.c:88:Filename=/home/user/.rnd
 Generating a RSA private key
-.......................................................................++++
-.....................................................................................................++++
+............................................++++
+............++++
 writing new private key to 'server.key'
 -----
-You are about to be asked to enter information that will be incorporated
-into your certificate request.
-What you are about to enter is what is called a Distinguished Name or a DN.
-There are quite a few fields but you can leave some blank
-For some fields there will be a default value,
-If you enter '.', the field will be left blank.
------
-Country Name (2 letter code) [AU]:
-State or Province Name (full name) [Some-State]:
-Locality Name (eg, city) []:
-Organization Name (eg, company) [Internet Widgits Pty Ltd]:
-Organizational Unit Name (eg, section) []:
-Common Name (e.g. server FQDN or YOUR name) []:
-Email Address []:
 ```
 
-All the fields openssl asking to fill you can just skip by pressing `Enter`. And now you
-will get 2 files:
+And now you will get 2 files:
 ```
 host$ ls -lh
 total 8.0K
