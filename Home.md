@@ -1,8 +1,17 @@
+![BlendNet logo](doc/blendnet_wiki_logo.png)
+
 Welcome to the BlendNet wiki!
 
 ## Info
 
 Please check the documentation we have to make sure you understand how to work with this addon.
+
+### Task execution
+Small diagram to show the general tasks execution process:
+
+![Small execution process diagram](doc/small-execution-diagram-0-3.svg)
+
+More complex one is here: [[High level task execution process]]
 
 ### Basic
 * [[HOWTO: First steps]]
@@ -11,7 +20,6 @@ Please check the documentation we have to make sure you understand how to work w
 
 ### Advanced:
 * [[HOWTO: Use BlendNet without addon]]
-* [[High level task execution process]]
 
 ## Examples
 Projects to check what blendnet actually can do:
