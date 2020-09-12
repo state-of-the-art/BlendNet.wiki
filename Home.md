@@ -19,7 +19,8 @@ More complex one is here: [[High level task execution process]]
 * [[If you stuck with an issue]]
 
 ### Advanced:
-* [[HOWTO: Use BlendNet without addon]]
+* [[HOWTO: Automate BlendNet without Addon]]
+* [[HOWTO: Automate BlendNet with Addon]]
 
 ## Examples
 Projects to check what blendnet actually can do:
