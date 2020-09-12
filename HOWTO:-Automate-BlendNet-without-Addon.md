@@ -3,6 +3,10 @@ BlendNet Manager & Agents and connect them, now it's time to find out how to fee
 the Manager with the blend file, it's dependencies and the task configuration to
 render frames without the Addon in a complete automated way.
 
+The working example of such automation was prepared as CI for BlendNet project and
+the best way to understand it - dig into the logic of [CircleCI config file](../blob/master/.circleci/config.yml)
+and in the [API test script](../blob/master/.circleci/test_execute_api.sh).
+
 ## Basic python clients
 
 The Manager and Addon are using the same HTTPS RESTful interface that is implemented
