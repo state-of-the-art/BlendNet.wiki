@@ -12,6 +12,9 @@ run all the Agents to use the available resources and the Manager to make it wor
 ### 1. Prepare a list of available resources
 
 Almost anything can be used, if it can run headless blender and connect to the same network.
+Of course the main restriction for render and composition is a number of memory (RAM)
+available on the node. Also make sure the nodes got enough disk space to store the project
+dependencies and results.
 
 For example purposes we will use docker on the host system. It makes not much sense, but will
 allow to separate the resources and show the basic mechanics.
@@ -62,7 +65,8 @@ blender and the certificate:
            --volume="$PWD:/tmp/cert:ro" \
            -m 4G --cpus 4 -it ubuntu:20.04
    ```
-2. Now you need to prepare the working directory:
+2. Now you need to prepare the working directory, it should be writable for the service,
+because it will store caches and probably other useful things there:
    ```
    docker$ cp -a /tmp/cert /workspace ; cd /workspace
    ```
