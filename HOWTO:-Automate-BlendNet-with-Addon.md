@@ -10,6 +10,10 @@ the best way to understand it - dig into the logic of [CircleCI config file](../
 in the [Addon test script](../blob/master/.circleci/test_execute_addon.sh) and in
 the [Blender python script](../blob/master/.circleci/test_script_addon.py).
 
+Also there is Windows-based CI was prepared, so you can check the same config file
+(`blendnet_test_win` job), [prepare script](../blob/master/.circleci/test_prepare.ps1)
+and the [Addon test script](../blob/master/.circleci/test_execute_addon.ps1)
+
 ## Basic operations
 
 ### Find the help
