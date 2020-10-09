@@ -2,28 +2,27 @@
 
 Welcome to the BlendNet wiki!
 
-## Info
-
 Please check the documentation we have to make sure you understand how to work with this addon.
 
-### Task execution
-Small diagram to show the general tasks execution process:
+In case you stuck somewhere - please contact us to get help:
+* [[If you stuck with an issue]]
+* Gitter chat: https://gitter.im/state-of-the-art/BlendNet
+* Email: blendnet@state-of-the-art.io
+* Facebook page: https://www.facebook.com/stateoftheartio
 
-![Small execution process diagram](doc/small-execution-diagram-0-3.svg)
+### Basics
 
-More complex one is here: [[High level task execution process]]
-
-### Basic
+* [[How BlendNet is working]]
 * [[HOWTO: First steps]]
 * [[General BlendNet usage recommendations]]
-* [[If you stuck with an issue]]
 
-### Advanced:
+### Advanced
+
 * [[HOWTO: Use your own blender distributive]]
 * [[HOWTO: Automate BlendNet without Addon]]
 * [[HOWTO: Automate BlendNet with Addon]]
 
-## Examples
+### Examples
 Projects to check what blendnet actually can do:
 
 * [blendnet-test-project v0.3 (<2.82)](files/blendnet-test-project-2.80-v0.3.zip)
