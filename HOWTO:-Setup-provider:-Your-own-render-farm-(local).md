@@ -28,7 +28,7 @@ will suit your needs:
 
 * [[HOWTO: Setup provider: Your own render farm (local) - for Linux users]]
 
-## Advanced things
+## Advanced
 
 If you got it working - probably you want to know more about how to configure
 your render farm.
