@@ -167,7 +167,7 @@ in this case browser just don't recognize our certificate we just generated and 
 The Manager will ask for Login and Password - and they are "None" and "None" by default for both
 Manager and Agent - not really secure, but if you're gping to the production setup - they could be
 configured via json files in the workspace directory, read about that here:
-* [HOWTO: Setup provider: Your own render farm (local)](../HOWTO:-Setup-provider:-Your-own-render-farm-(local)#advanced)
+* [HOWTO: Setup provider: Your own render farm (local)](HOWTO:-Setup-provider:-Your-own-render-farm-(local)#advanced)
 
 If you see quite the same response from the Manager - you're good. Just check the "engine" field
 contains "Manager" and "version_string" of blender contains the required version.
@@ -210,7 +210,7 @@ next step.
 
 Now we need to tell the Manager about the started Agent to register and use it. But prior to that
 BlendNet Addon should be setup properly. I'm expecting you already setup Blender to run BlendNet
-Addon, if not - check the [documentation here](../HOWTO%3A-First-steps).
+Addon, if not - check the [documentation here](HOWTO%3A-First-steps).
 
 This actions need to be executed only on the **Client Computer** which will be used to send the
 tasks to the Manager, Agents or Manager nodes don't need such configuration.
