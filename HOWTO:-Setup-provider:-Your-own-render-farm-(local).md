@@ -1,5 +1,8 @@
 This document describes the steps to control your resources and build your own render farm.
 
+If you're prefer to use **Windows** - we have a special documentation for you:
+[[HOWTO: Setup provider: Your own render farm (local) - for Windows users]]
+
 ## Overview
 
 Basically local provider is just a stripped cloud provider - it will do almost nothing to
