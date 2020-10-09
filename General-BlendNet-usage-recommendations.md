@@ -3,6 +3,8 @@ project structure to get the maximum output from it.
 
 ### Use project dir as much as possible
 
+(This requirement is here until [#102](/state-of-the-art/BlendNet/issues/102) will be resolved)
+
 The way BlendNet task is restoring the workspace is quite simple - it creates workspace
 directory and placing everything in it. All the dependencies should be placed there - not
 like some deps will use absolute paths from somewhere or parent dirs - it's bad practice.
