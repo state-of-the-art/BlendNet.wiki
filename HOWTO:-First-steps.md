@@ -20,7 +20,7 @@ Also you can find BlendNet in the official GitHub repository: https://github.com
 
 ## Install BlendNet addon
 
-You just downloaded the required files - it's time to install the addon and get all the profit.
+You just downloaded the required files - it's time to install the Addon and get all the profit.
 
 1. Open Blender
 2. Go to menu `Edit --> Preferences...`
@@ -45,6 +45,7 @@ You need to choose the provider to allow BlendNet to use the proper resources. T
 * [[HOWTO: Setup provider: Amazon Web Services (AWS)]]
 * [[HOWTO: Setup provider: Your own render farm (local)]]
 
+**NOTE:** Ideally all the components of BlendNet (Addon, Manager and Agent) should use the same version, otherwise it could lead to weird communication issues.
 
 ## General step-by-step
 
@@ -66,7 +67,7 @@ in the latest versions.
 
    [[doc/blender_render_blendnet_run_manager.png|alt=Render - Agents type config]]
 
-The same button, but with "X" icon you could use to stop the manager and it's agents.
+The same button, but with "X" icon you could use to stop the Manager and it's Agents.
 
 ### Save project
 
