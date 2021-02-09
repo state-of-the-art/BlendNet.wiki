@@ -51,6 +51,10 @@ security creds we've got in step 2:
 
 That's it, now your aws cli should be ready to be used by BlendNet.
 
+### MacOS notice
+
+By default tools installs their binary path in .bashrc config, but this is working only for terminal. In case of launcher (UI one) - BlendNet will not be able to find the tool binary, but you can help it with changing the lauchctl configuration: https://apple.stackexchange.com/questions/106355/setting-the-system-wide-path-environment-variable-in-mavericks
+
 ## 4. Setup Addon and the Manager
 
 Now aws cli is ok and BlendNet should be able to perform the first render with AWS provider.
