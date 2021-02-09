@@ -43,6 +43,10 @@ that in google cloud documentation:
    $ gcloud config set compute/zone us-central1-f
    ```
 
+### MacOS notice
+
+By default tools installs their binary path in .bashrc config, but this is working only for terminal. In case of launcher (UI one) - BlendNet will not be able to find the tool binary, but you can help it with changing the lauchctl configuration: https://apple.stackexchange.com/questions/106355/setting-the-system-wide-path-environment-variable-in-mavericks
+
 ## 4. Enable Compute API
 
 You will need to enable the Compute API in [Cloud Console](https://console.cloud.google.com/) -
