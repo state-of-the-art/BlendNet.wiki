@@ -60,10 +60,8 @@ Default parameters allows to run 1 Manager (1CPU) and 3 Agents (2CPU each) - jus
 limit Google gives you by default.
 
 In case you need more - you can go to BlendNet addon settings, check the quotas info and
-maybe some warnings if the quotas is not good. For example for new projects preemptible
-CPUs is not available - so you can't use those cheap resources for rendering. And you will
-need to request to increase [those quotas](https://console.cloud.google.com/iam-admin/quotas/details;servicem=compute.googleapis.com;metricm=compute.googleapis.com%2Fpreemptible_cpus)
-to some required value (and most probably had a conversation with sales about that).
+maybe some warnings if the quotas is not good. And you can go to [quotas page](https://console.cloud.google.com/iam-admin/quotas/details;servicem=compute.googleapis.com)
+and request the quotas to be increased (and probably had a conversation with sales about that).
 
 1. Let's go and check what you should see in the BlendNet addon preferences now:
 
