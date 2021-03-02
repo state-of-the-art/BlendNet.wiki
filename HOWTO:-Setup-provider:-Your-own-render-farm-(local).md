@@ -63,5 +63,5 @@ directory, like this one:
 * If you're looking for the automation - check those documents, it will describe
 how to automate your system:
    * [[HOWTO: Use your own blender distributive]]
-   * [[HOWTO: Use BlendNet without addon]]
-   * [[HOWTO: Use BlendNet with addon]]
+   * [[HOWTO: Automate BlendNet without addon]]
+   * [[HOWTO: Automate BlendNet with addon]]
