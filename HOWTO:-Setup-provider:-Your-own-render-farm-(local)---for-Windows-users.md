@@ -50,8 +50,8 @@ distributive and you will be good.
 In addition you will need to setup the TLS certificates to ensure your data will be safe, so
 download openssl distributive to generate those certificates:
 
-* [OpenSSL](https://bintray.com/vszakats/generic/download_file?file_path=openssl-1.1.1g-win64-mingw.zip) -
-this software will generate the proper certificates for us.
+* [OpenSSL](https://wiki.openssl.org/index.php/Binaries) - this software will generate the
+proper certificates for us.
 
    ![Download openssl](doc/win/03_download_openssl.jpg)
 
