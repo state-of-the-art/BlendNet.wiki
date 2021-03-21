@@ -72,7 +72,9 @@ is choosen as the Render Engine. If everything is setup properly - you will see 
 
    [[doc/blender_scene_gcp_provider.png|alt=Scene - BlendNet Addon Scene UI GCP]]
 4. First of all you will need to start the Manager by pressing `+` button on the `Manager` panel,
-that will allocate the instance in GCP cloud and mark Manager as "Active" and will show its info:
+that will allocate the instance in GCP cloud (status `Started` - it takes time to setup & run the
+service) and when the Addon will be able to connect to the Manager - it will change status to
+`Active`, so you can see it's its info:
 
    [[doc/blender_scene_gcp_manager_active.png|alt=Scene - BlendNet Addon Scene UI Manager Active]]
 5. If you see that - it's time to open your project and click `Run Image Task` to get the results
