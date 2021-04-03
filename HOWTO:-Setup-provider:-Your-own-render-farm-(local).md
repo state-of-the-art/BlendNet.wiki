@@ -2,6 +2,10 @@ If you reached this point - it seems like you need to use your own resources.
 So be prepared - even using the easiest way you still will need to put some
 efforts to squeeze out the last drop of performance from your setup.
 
+## Video reference:
+
+* v0.3: https://youtu.be/XhL0mpLtKHU
+
 ## Task execution
 
 First of all you need to understand the basics of how the tasks are executed
