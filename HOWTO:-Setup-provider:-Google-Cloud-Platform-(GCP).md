@@ -4,8 +4,7 @@ but this document is more specific for BlendNet.
 
 ## Video reference
 
-Also you can watch video where GCP was used as a provider: https://youtu.be/VGZvweh1tb4?t=201s -
-it's going through all the steps to setup the GCP, so it could be better than just steps here.
+* v0.3: https://youtu.be/tpUOWJTnYaM
 
 ## Performance
 
