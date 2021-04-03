@@ -9,8 +9,8 @@ This document describes how to setup your AWS account to use it in BlendNet.
 Useful info to compare with the other providers:
 
 * Configs:
-   * Manager: 1CPU (t2.small)
-   * Agents: 3x, 2CPU (c4.large)
+   * Manager: 1CPU (t2.small $0.028/H)
+   * Agents: 3x, 2CPU (c4.large $0.124/H)
    * Cheap agents disabled
 * Upload blendnet to storage: **26s**
 * Manager run: **235s**
