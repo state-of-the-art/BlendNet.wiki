@@ -2,7 +2,21 @@ This document describes how to setup your AWS account to use it in BlendNet.
 
 ## Video reference
 
-TODO
+* v0.3: https://youtu.be/PcS0f4AhWLI
+
+## Performance
+
+Useful info to compare with the other providers:
+
+* Configs:
+   * Manager: 1CPU (t2.small)
+   * Agents: 3x, 2CPU (c4.large)
+   * Cheap agents disabled
+* Upload blendnet to storage: **26s**
+* Manager run: **235s**
+* Manager rerun (already existing instance): **83s**
+* Render frame blendnet-test-project (upload, run agents, render, get compose): **521s**
+* Rerender frame blendnet-test-project (same but agents active and cache here): **317s**
 
 ## 1. Login to AWS Console
 
