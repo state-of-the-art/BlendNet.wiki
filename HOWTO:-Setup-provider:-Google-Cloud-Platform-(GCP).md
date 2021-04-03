@@ -12,8 +12,8 @@ but this document is more specific for BlendNet.
 Useful info to compare with the other providers:
 
 * Configs:
-   * Manager: 1CPU (n1-standard-1)
-   * Agents: 3x, 2CPU (n1-highcpu-2)
+   * Manager: 1CPU (n1-standard-1 $0.095/H)
+   * Agents: 3x, 2CPU (n1-highcpu-2 $0.142/H)
    * Cheap agents disabled
 * Upload blendnet to storage: **7s**
 * Manager run: **99s**
