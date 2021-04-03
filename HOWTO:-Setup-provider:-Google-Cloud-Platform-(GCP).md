@@ -4,6 +4,7 @@ but this document is more specific for BlendNet.
 
 ## Video reference
 
+* v0.2: https://youtu.be/VGZvweh1tb4&t=201s
 * v0.3: https://youtu.be/tpUOWJTnYaM
 
 ## Performance
