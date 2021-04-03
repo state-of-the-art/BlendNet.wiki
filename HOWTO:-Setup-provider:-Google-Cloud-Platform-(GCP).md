@@ -7,6 +7,20 @@ but this document is more specific for BlendNet.
 Also you can watch video where GCP was used as a provider: https://youtu.be/VGZvweh1tb4?t=201s -
 it's going through all the steps to setup the GCP, so it could be better than just steps here.
 
+## Performance
+
+Useful info to compare with the other providers:
+
+* Configs:
+   * Manager: 1CPU
+   * Agents: 3x, 2CPU
+   * Cheap agents disabled
+* Upload blendnet to storage: **7s**
+* Manager run: **99s**
+* Manager rerun (already existing instance): **38s**
+* Render frame blendnet-test-project (upload, run agents, render, get compose): **447s**
+* Rerender frame blendnet-test-project (same but agents active and cache here): **343s**
+
 ## 1. Login to GCP Console
 
 You will need to have a registered GCP email to activate Console https://console.cloud.google.com/ -
