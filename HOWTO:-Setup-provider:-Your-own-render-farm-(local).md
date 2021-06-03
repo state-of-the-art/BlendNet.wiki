@@ -25,10 +25,10 @@ for you:
 
 * [[HOWTO: Setup provider: Your own render farm (local) - for Windows users]]
 
-### Linux cluster
+### Linux/MacOS cluster
 
-If you're an automation engineer or just loves to use **Linux** - this tough one
-will suit your needs:
+If you're an automation engineer or just loves to use **Linux** or **MacOS** -
+this tough one will suit your needs:
 
 * [[HOWTO: Setup provider: Your own render farm (local) - for Linux users]]
 
