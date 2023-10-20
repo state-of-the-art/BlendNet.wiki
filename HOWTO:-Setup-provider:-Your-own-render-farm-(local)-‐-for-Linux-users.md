@@ -19,8 +19,8 @@ execution processes and give you a big picture about what's happening under the 
 ### 1. Prepare a list of available resources
 
 Almost anything can be used, if it can run headless blender and connect to the same network.
-Of course the main restriction for render and composition is a number of memory (RAM)
-available on the node. Also make sure the nodes got enough disk space to store the project
+Of course, the main restriction for render and composition is the amount of memory (RAM)
+available on the node. Also, make sure the nodes got enough disk space to store the project
 dependencies and results.
 
 For example purposes we will use docker on the host system. It makes not much sense, but will
@@ -28,8 +28,8 @@ allow to separate the resources and show the basic mechanics.
 
 ### 2. Prepare the TLS certificates
 
-With the cloud providers - BlendNet [creates a self-signed CA using Manager and openssl](/state-of-the-art/BlendNet/blob/master/BlendNet/SimpleREST.py#L115),
-but to simplify the example we will generate key and self-signed certificate to use for all
+With the cloud providers - BlendNet [creates a self-signed CA using Manager and openssl](/state-of-the-art/BlendNet/blob/master/BlendNet/SimpleREST.py#L115).
+To simplify the example we will generate key and self-signed certificate to use for all
 services. But you can create a proper setup with your own self-signed CA or even use
 third-party trusted CA to generate worldwide-trusted certificates.
 
@@ -61,7 +61,7 @@ These two files will be used for each Agent and Manager. For the Addon you will 
 ### 3. Run the Agent on each available resource
 
 Ok, now when the key and certificate are prepared - you need to copy them to the host
-work directory. Also you will need to download the desired version of blender and the whole
+work directory. Also, you will need to download the desired version of blender and the whole
 BlendNet addon.
 
 1. To simulate that we will run docker with Ubuntu 20.04 and mounting the dirs with BlendNet,
