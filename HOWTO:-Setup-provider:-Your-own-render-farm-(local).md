@@ -30,7 +30,7 @@ for you:
 If you're an automation engineer or just loves to use **Linux** or **MacOS** -
 this tough one will suit your needs:
 
-* [[HOWTO: Setup provider: Your own render farm (local) - for Linux users]]
+* [[HOWTO: Setup provider: Your own render farm (local) ‐ for Linux users]]
 
 ## Advanced
 
