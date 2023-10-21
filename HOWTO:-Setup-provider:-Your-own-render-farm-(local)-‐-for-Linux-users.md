@@ -79,7 +79,7 @@ because it will store caches and probably other useful things there:
    ```
 3. Next step - is to ensure all the required libs are installed, so let's install them:
    ```
-   docker$ apt update; apt install --no-install-recommends -y libxrender1 libxi6 libgl1
+   docker$ apt update; apt install --no-install-recommends -y libxrender1 libxi6 libgl1 libice6 libsm6 libxkbcommon-x11-0
    ```
 4. Everything looks ready to start the Agent, so let's do that:
    ```
